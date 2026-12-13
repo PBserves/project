@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: marketing
+      POSTGRES_USER: marketing
+      POSTGRES_PASSWORD: marketing
+    ports:
+      - "127.0.0.1:5431:5432"
+    volumes:
+      - marketing-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketing -d marketing"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  marketing-postgres:
